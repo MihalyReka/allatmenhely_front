@@ -121,6 +121,37 @@ function EgyBefogado({ auth }) {
       setHiba(error.message);
     }
   }
+  async function athelyezesDolgozova() {
+    const megerosites = window.confirm(
+      "Biztosan dolgozóvá szeretnéd áthelyezni ezt a befogadót? A beosztása Kezdő lesz."
+    );
+
+    if (!megerosites) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `http://localhost:9091/api/befogado/${id}/athelyezes-dolgozova`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: auth.authorization,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Nem sikerült a befogadót dolgozóvá áthelyezni.");
+      }
+
+      alert("A befogadó sikeresen dolgozóvá vált!");
+      navigate("/dolgozok");
+
+    } catch (error) {
+      setHiba(error.message);
+    }
+  }
 
   if (hiba) return <p>{hiba}</p>;
   if (!befogado) return <p>Adatok betöltése...</p>;
@@ -231,6 +262,13 @@ function EgyBefogado({ auth }) {
                   onClick={befogadoTorlese}
                 >
                   Befogadó törlése
+                </button>
+                <button
+                  type="button"
+                  className="gomb-mentes"
+                  onClick={athelyezesDolgozova}
+                >
+                  Áthelyezés dolgozóvá
                 </button>
               </div>
             </form>
